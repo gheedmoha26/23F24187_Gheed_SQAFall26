@@ -25,5 +25,18 @@ public class OnlineShoppingSystem {
         }
 
         System.out.println("Total price: " + total + " OMR");
+
+        double discount = 0;
+
+        if (total >= 100) {
+            discount = total * 0.10;
+        } else {
+            discount = 0;
+        }
+
+        double finalPrice = total - discount;
+
+        System.out.println("Discount: " + discount + " OMR");
+        System.out.println("Final price: " + finalPrice + " OMR");
     }
 }
