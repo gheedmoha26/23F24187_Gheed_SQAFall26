@@ -9,17 +9,60 @@ public class OnlineShoppingSystem {
         Scanner input = new Scanner(System.in);
 
         double total = 0;
+        int n;
 
-        System.out.print("Enter number of products: ");
-        int n = input.nextInt();
+        while (true) {
+            System.out.print("Enter number of products: ");
+
+            if (input.hasNextInt()) {
+                n = input.nextInt();
+
+                if (n > 0) {
+                    break;
+                }
+            } else {
+                input.next();
+            }
+
+            System.out.println("Invalid number. Try again.");
+        }
 
         for (int i = 1; i <= n; i++) {
 
-            System.out.print("Enter product price: ");
-            double price = input.nextDouble();
+            double price;
+            int quantity;
 
-            System.out.print("Enter quantity: ");
-            int quantity = input.nextInt();
+            while (true) {
+                System.out.print("Enter product price: ");
+
+                if (input.hasNextDouble()) {
+                    price = input.nextDouble();
+
+                    if (price >= 0 && Double.isFinite(price)) {
+                        break;
+                    }
+                } else {
+                    input.next();
+                }
+
+                System.out.println("Invalid price. Try again.");
+            }
+
+            while (true) {
+                System.out.print("Enter quantity: ");
+
+                if (input.hasNextInt()) {
+                    quantity = input.nextInt();
+
+                    if (quantity > 0) {
+                        break;
+                    }
+                } else {
+                    input.next();
+                }
+
+                System.out.println("Invalid quantity. Try again.");
+            }
 
             total = total + (price * quantity);
         }
